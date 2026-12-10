@@ -48,6 +48,14 @@ def init_db():
             PRIMARY KEY (tx_hash, log_index)
         )
     """)
+
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS sync_state (
+            contract_address VARCHAR PRIMARY KEY,
+            last_indexed_block BIGINT
+        )
+    """)
+
     return con
 
 def run_ingestion():
@@ -55,9 +63,18 @@ def run_ingestion():
     con = init_db()
     contract = w3.eth.contract(address=USDC_ADDRESS, abi=ERC20_TRANSFER_ABI)
 
+    row = con.execute(
+        "SELECT last_indexed_block FROM sync_state WHERE contract_address = ?",
+        [USDC_ADDRESS],
+    ).fetchone()
+
     latest_block = w3.eth.block_number
-    from_block = latest_block - 200
+    from_block = (row[0] + 1) if row else (latest_block - 50)
     to_block = latest_block
+
+    if from_block > to_block:
+        print("Já sincronizado com o bloco mais recente!")
+        return
 
     print(f"Buscando eventos Transfer do bloco {from_block} até {to_block}...")
 
@@ -82,6 +99,11 @@ def run_ingestion():
                 "INSERT OR IGNORE INTO usdc_transfers VALUES (?, ?, ?, ?, ?, ?)",
                 [tx_hash, log_index, block_num, sender, receiver, amount],
             )
+
+        con.execute(
+            "INSERT OR REPLACE INTO sync_state VALUES (?, ?)",
+            [USDC_ADDRESS, end],
+        )
 
     print(f"Lote concluído! Eventos lidos na janela: {total_events}")
 
