@@ -1,0 +1,6 @@
+@UsdcIndexer.Api_HostAddress = http://localhost:5075
+
+GET {{UsdcIndexer.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

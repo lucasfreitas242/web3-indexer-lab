@@ -1,5 +1,17 @@
+# Python
 .venv/
 __pycache__/
+*.py[cod]
+
+# Local Data & Logs
 *.duckdb
 *.duckdb.wal
-.env
+exports/
+logs/
+
+# .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
