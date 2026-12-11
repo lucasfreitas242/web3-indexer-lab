@@ -1,0 +1,18 @@
+meta {
+  name: List Transfers (Paginated)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/transfers?minAmount=10000&page=1&pageSize=10
+  body: none
+  auth: none
+}
+
+params:query {
+  minAmount: 10000
+  page: 1
+  pageSize: 10
+  ~sender: 0x0000000000000000000000000000000000000000
+}

@@ -21,7 +21,7 @@ def get_connected_w3():
             errors.append(f"{url} -> {type(exc).__name__}: {exc}")
     raise ConnectionError("Nenhum RPC público respondeu:\n  " + "\n  ".join(errors))
 
-def make_w3(url: str) -> web3:
+def make_w3(url: str) -> Web3:
     return Web3(Web3.HTTPProvider(url, request_kwargs={"timeout": 10}))
 
 def fetch_logs_with_retry(contract, start: int, end: int, max_attempts: int = 6):

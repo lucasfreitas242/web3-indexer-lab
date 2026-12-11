@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "USDC Indexer API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
